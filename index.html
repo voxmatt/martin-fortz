@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fort Feature Ranker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="top-band" aria-labelledby="page-title">
+        <div class="title-block">
+          <p class="eyebrow">Backyard fort planning</p>
+          <h1 id="page-title">Fort Feature Ranker</h1>
+          <p class="subtitle">Drag the cards into the order you want. The top of the list wins.</p>
+        </div>
+
+        <aside class="concept-panel" aria-label="Fort concept">
+          <div class="concept-art" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="tree tree-left"></div>
+            <div class="tree tree-right"></div>
+            <div class="fort">
+              <div class="roof"></div>
+              <div class="house">
+                <div class="window"></div>
+                <div class="counter"></div>
+                <div class="door"></div>
+              </div>
+              <div class="deck"></div>
+              <div class="posts"></div>
+              <div class="slide"></div>
+              <div class="rope"></div>
+              <div class="bucket"></div>
+              <div class="net"></div>
+              <div class="swing-beam"></div>
+              <div class="swing"></div>
+            </div>
+            <div class="grass"></div>
+          </div>
+          <div class="reference-strip">
+            <img src="assets/layout-sketch.png" alt="Builder layout sketch for the play fort">
+            <div>
+              <strong>Sketch cues</strong>
+              <span>service counter, dutch door, bucket, slide, firepole, net, swings</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="ranker" aria-labelledby="ranker-title">
+        <div class="ranker-toolbar">
+          <div>
+            <p class="eyebrow">All feature ideas</p>
+            <h2 id="ranker-title">Ranked List</h2>
+          </div>
+          <div class="toolbar-actions">
+            <label class="field">
+              <span>Name</span>
+              <input id="kid-name" type="text" autocomplete="off" placeholder="Kid name">
+            </label>
+            <label class="field search-field">
+              <span>Find</span>
+              <input id="search" type="search" autocomplete="off" placeholder="Feature">
+            </label>
+            <button id="shuffle-top" type="button" class="icon-button" title="Shuffle list" aria-label="Shuffle list">
+              <span aria-hidden="true">↻</span>
+            </button>
+            <button id="reset-list" type="button" class="icon-button danger" title="Reset ranking" aria-label="Reset ranking">
+              <span aria-hidden="true">×</span>
+            </button>
+            <button id="copy-ranking" type="button" class="primary-button">Copy ranking</button>
+          </div>
+        </div>
+
+        <div class="stats-row" aria-live="polite">
+          <span id="feature-count">0 features</span>
+          <span id="top-picks">Top 5 waiting</span>
+          <span id="save-state">Saved locally</span>
+        </div>
+
+        <ol id="feature-list" class="feature-list" aria-label="Sortable fort feature ranking"></ol>
+      </section>
+    </main>
+
+    <template id="feature-card-template">
+      <li class="feature-card">
+        <span class="rank"></span>
+        <span class="feature-art" aria-hidden="true"></span>
+        <span class="feature-copy">
+          <strong></strong>
+        </span>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
